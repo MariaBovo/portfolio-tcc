@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maria Eduarda Bovo de Souza — Portfólio</title>
+  <meta name="description" content="Portfólio e TCC de Maria Eduarda Bovo de Souza — Desenvolvedora de IA Aplicada, estudante de IA na FATEC Rio Claro. Da linha de produção à Indústria 4.0." />
+  <meta name="theme-color" content="#262624" />
+
+  <!-- Fontes: Pixelify Sans (títulos), Space Grotesk (texto), Silkscreen (rótulos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind (Play CDN): cores e fontes centralizadas aqui e em styles.css (:root) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg:    '#262624',
+            panel: '#34342F',
+            edge:  '#4A4A42',
+            cream: '#EFE8D0',
+            amber: '#F2B84B',
+            cyan:  '#5FD3E6',
+            red:   '#E4573D',
+          },
+          fontFamily: {
+            pixel: ['"Pixelify Sans"', 'ui-monospace', 'monospace'],
+            label: ['Silkscreen', 'ui-monospace', 'monospace'],
+            sans:  ['"Space Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+
+<!--
+  Todo o conteúdo vem de assets/js/data.js; a pixel art vem de assets/js/pixelart.js;
+  assets/js/main.js monta a página. Este arquivo contém só a estrutura.
+-->
+<body class="font-sans antialiased">
+  <a href="#rev1" class="skip-link">Pular para a história</a>
+
+  <!-- Moldura de "tela de jogo" -->
+  <div class="app">
+
+    <!-- ============ BARRA DO TOPO ============ -->
+    <header class="topbar">
+      <div class="topbar-row">
+        <a href="#top" class="logo">
+          <span id="logoIcon" class="logo-icon"></span>
+          <span id="logoName"></span>
+        </a>
+        <nav aria-label="Seções" class="hidden lg:block">
+          <ul id="navDesktop" class="nav-list"></ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a id="talkCta" class="btn btn-amber btn-sm hidden sm:inline-flex" href="#rev4"></a>
+          <button id="menuBtn" class="menu-btn lg:hidden" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+            <svg class="pixel" viewBox="0 0 8 8" width="8" height="8" shape-rendering="crispEdges" aria-hidden="true"><rect class="px-w" x="1" y="1" width="6" height="1"/><rect class="px-w" x="1" y="3.5" width="6" height="1"/><rect class="px-w" x="1" y="6" width="6" height="1"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- barra de progresso pixelada: enche em blocos conforme a rolagem -->
+      <div class="progress-row">
+        <div id="progress" class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-track"></div>
+          <div id="progressClip" class="progress-clip"><div id="progressFill" class="progress-fill"></div></div>
+          <div id="progressTip" class="progress-tipwrap" aria-hidden="true"><span class="progress-tip"></span></div>
+        </div>
+        <span id="progressPhase" class="progress-phase" aria-live="polite"></span>
+      </div>
+
+      <div id="mobileMenu" class="mobile-menu hidden lg:hidden">
+        <ul id="navMobile"></ul>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ============ HERO ============ -->
+      <section id="hero" class="hero">
+        <div id="particles" class="particles" aria-hidden="true"></div>
+        <div class="hero-text">
+          <h1 id="heroTitle" class="hero-title">
+            <span id="heroName" class="hero-name"></span>
+          </h1>
+          <p id="heroOpening" class="hero-opening reveal"></p>
+          <!-- ação principal (contato) + secundária (projetos) -->
+          <div id="heroCtaWrap" class="hero-ctas reveal">
+            <a id="heroCta" href="#rev4" class="btn btn-amber btn-lg"><span></span><span aria-hidden="true">↗</span></a>
+            <a id="heroCta2" href="#projetos" class="btn btn-ghost"><span></span><span aria-hidden="true">▼</span></a>
+          </div>
+          <!-- informações essenciais, com ícones pixel -->
+          <ul id="heroInfo" class="hero-info reveal" aria-label="Em resumo"></ul>
+        </div>
+        <div class="hero-media reveal">
+          <figure class="player panel">
+            <figcaption class="player-bar">
+              <span class="player-dots" aria-hidden="true"><i class="dot-r"></i><i class="dot-a"></i><i class="dot-c"></i></span>
+              <span id="playerLabel"></span>
+            </figcaption>
+            <div id="avatar" class="avatar" role="img"></div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ FASES, PROJETOS E STATUS (montados por main.js) ============ -->
+      <div id="phases"></div>
+    </main>
+
+    <!-- ============ RODAPÉ ============ -->
+    <footer class="footer">
+      <p class="footer-text"><span id="footerIcon"></span><span id="footerText"></span></p>
+      <div id="footerLinks" class="flex flex-wrap gap-3"></div>
+    </footer>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/pixelart.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
