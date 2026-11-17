@@ -174,6 +174,17 @@
       ".w......",
       "www.....",
     ],
+    // meu papel: pessoa
+    person: [
+      "...ww...",
+      "..wwww..",
+      "..wwww..",
+      "...ww...",
+      ".wwwwww.",
+      "wwwwwwww",
+      "wwwwwwww",
+      "........",
+    ],
     // repositório: pasta
     folder: [
       "........",

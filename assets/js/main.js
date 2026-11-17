@@ -153,7 +153,6 @@
   const renderProject = (s) => {
     const badges = [
       s.highlight ? `<span class="badge">★ ${esc(U.turningPoint)}</span>` : "",
-      s.role ? `<span class="badge badge-plain">${esc(s.role)}</span>` : "",
     ].join("");
     // resumo curto visível; o texto completo (intacto, do data.js) abre no "Ler mais"
     const full = (s.blocks || []).map((b) => b.text).join(" ");
@@ -176,6 +175,7 @@
             <p class="project-summary">${rich(summary)}</p>
             ${s.learning ? `<p class="project-learning"><span class="learn-icon" aria-hidden="true">${PX.sprite("star")}</span><span><strong>${esc(U.learningLabel)}:</strong> ${rich(s.learning)}</span></p>` : ""}
           </div>
+          ${s.role ? `<p class="project-learning project-role"><span class="learn-icon" aria-hidden="true">${PX.sprite("person")}</span><span><strong>${esc(U.roleLabel)}:</strong> ${rich(s.role)}</span></p>` : ""}
           ${hasMore ? `<div id="${fullId}" class="story project-full" hidden>${renderBlocks(s.blocks)}</div>
           <button type="button" class="read-more" aria-expanded="false" aria-controls="${fullId}"><span>${esc(U.readMore)}</span> <span class="read-more-arrow" aria-hidden="true">▼</span></button>` : ""}
           ${renderTags(s.tags)}
@@ -191,6 +191,7 @@
     const projects = c.semesters
       ? `<div id="projetos">
            <h3 class="projects-title reveal">${esc(U.projectsTitle)}</h3>
+           ${U.projectsNote ? `<p class="projects-note reveal">${rich(U.projectsNote)}</p>` : ""}
            <div class="projects">${c.semesters.map(renderProject).join("")}</div>
            ${c.bridge ? `<div class="bridge reveal"><p class="bridge-label">${esc(U.bridgeLabel)}</p><p class="bridge-flow">${c.bridge.map((b) => `<span>${esc(b)}</span>`).join('<span class="arrow" aria-hidden="true">→</span>')}</p></div>` : ""}
          </div>`

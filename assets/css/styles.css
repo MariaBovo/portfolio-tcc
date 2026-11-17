@@ -359,6 +359,9 @@ strong { font-weight: 600; }
 }
 .project-learning strong { color: var(--accent-text); font-weight: 600; }
 .learn-icon { flex: none; width: 16px; margin-top: .3rem; }
+/* "Meu papel:" fica fora do resumo: continua visível com o cartão aberto ou fechado */
+.project-role { margin-top: 1rem; }
+.projects-note { max-width: 60ch; margin-top: 1.25rem; color: var(--fg-dim); }
 /* texto completo: entra com fade + leve deslize (só opacity/transform) */
 .project-full { transition: opacity 450ms cubic-bezier(0.22, 1, 0.36, 1), transform 450ms cubic-bezier(0.22, 1, 0.36, 1); }
 .project-full.is-entering { opacity: 0; transform: translateY(-8px); transition: none; }

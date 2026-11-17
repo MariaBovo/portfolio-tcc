@@ -59,6 +59,9 @@ window.PO_DATA = {
     readMore: "Ler mais",
     readLess: "Ler menos",
     learningLabel: "Aprendizado",
+    roleLabel: "Meu papel",
+    // nota abaixo do título "Projetos" (Fase 2)
+    projectsNote: "Todos os projetos foram feitos em grupo. Dentro de cada grupo, trabalhei em dupla em uma das frentes, a que aparece em “Meu papel”.",
     // CTA de contato repetido, de forma discreta, no fim da trajetória e na Fase 4
     contactNudge: "Vamos conversar",
     turningPoint: "a virada",
@@ -100,7 +103,7 @@ window.PO_DATA = {
           // resumo = as duas primeiras frases do texto completo
           summary: "O primeiro projeto nasceu olhando para a minha própria cidade. Com um ESP32 e sensores de temperatura, umidade e gases, passamos a medir o ar de Rio Claro e a cruzar essas leituras com dados públicos de poluição.",
           learning: "Pela primeira vez, vi o caminho completo funcionar: do sensor à previsão.",
-          role: "", // TODO: meu papel no projeto (back-end, IA, hardware, liderança…)
+          role: "desenvolvimento do front-end, o painel que exibe os dados, a classificação e as previsões.",
           blocks: [
             { type: "p", text: "O primeiro projeto nasceu olhando para a minha própria cidade. Com um ESP32 e sensores de temperatura, umidade e gases, passamos a medir o ar de Rio Claro e a cruzar essas leituras com dados públicos de poluição. Uma árvore de decisão classificava a qualidade do ar, e um modelo Holt-Winters projetava as 24 horas seguintes." },
             { type: "p", text: "Pela primeira vez, vi o caminho completo funcionar: do sensor à previsão." },
@@ -117,7 +120,7 @@ window.PO_DATA = {
           summary: "O SmithAI simula sensores de máquinas industriais: um modelo de linguagem pequeno (Qwen 0.6b) vigia os dados em busca de anomalias, e um modelo maior (Qwen 4b) escreve o diagnóstico.",
           learning: "Era como voltar à fábrica, agora do outro lado: na qualidade, eu encontrava o defeito depois; aqui, a ideia era enxergá-lo antes.",
           highlight: true, // destaque visual: a virada da história
-          role: "", // TODO: meu papel no projeto
+          role: "configuração dos modelos de linguagem (LLMs) e da integração com o LM Studio.",
           blocks: [
             { type: "p", text: "O segundo semestre foi o capítulo mais difícil. Problemas pessoais me abalaram a ponto de eu pensar em trancar o curso. Foi o apoio de pessoas próximas que me fez ficar." },
             { type: "p", text: "E foi justamente nesse semestre que surgiu o projeto que mais gostei de desenvolver. O SmithAI simula sensores de máquinas industriais: um modelo de linguagem pequeno (Qwen 0.6b) vigia os dados em busca de anomalias, e um modelo maior (Qwen 4b) escreve o diagnóstico. Tudo armazenado em MariaDB e servido por uma API em FastAPI, mesmo rodando apenas no terminal." },
@@ -134,7 +137,7 @@ window.PO_DATA = {
           category: "Gestão pública · ML",
           summary: "No terceiro semestre, a tecnologia foi parar no canil municipal. O Pata foi feito para um stakeholder real, o Canil Municipal de Rio Claro.",
           // sem frase de aprendizado no texto: a linha "Aprendizado" não aparece
-          role: "", // TODO: meu papel no projeto
+          role: "desenvolvimento do front-end e conversas com os stakeholders do canil para entender as dores da rotina.",
           blocks: [
             { type: "p", text: "No terceiro semestre, a tecnologia foi parar no canil municipal. O Pata reúne fichas de atendimento, animais em quarentena e adotados, controle de estoque e um painel com o fluxo dos animais. A inteligência artificial entra na gestão do dia a dia: um modelo de regressão Ridge prevê o consumo de ração, vacinas e desinfetante, e avisa quando algum item está perto de acabar." },
           ],
@@ -149,7 +152,7 @@ window.PO_DATA = {
           // o texto completo já é curto: resumo = texto completo (sem botão "Ler mais")
           summary: "No quarto semestre, os dados foram para o campo. O Projeto Agro é um painel de agricultura de precisão que acompanha talhões, clima e a umidade do solo em diferentes profundidades, com alertas como o de estresse hídrico.",
           name: "Projeto Agro", // TODO: nome final do projeto (era "TwinTerra IA" no rascunho antigo)
-          role: "", // TODO: meu papel no projeto
+          role: "desenvolvimento do front-end do painel.",
           blocks: [
             { type: "p", text: "No quarto semestre, os dados foram para o campo. O Projeto Agro é um painel de agricultura de precisão que acompanha talhões, clima e a umidade do solo em diferentes profundidades, com alertas como o de estresse hídrico." },
           ],
