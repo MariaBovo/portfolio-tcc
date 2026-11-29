@@ -154,6 +154,7 @@ window.PO_DATA = {
           category: "Agro · Dados",
           summary: "No quarto semestre, os dados foram para o campo. O STS é um painel de agricultura de precisão que mostra talhões, clima e a umidade do solo, com alertas como o de estresse hídrico.",
           name: "STS",
+          fullName: "Sistema de Telemetria de Solo", // aparece em letra menor, logo abaixo do nome
           learning: "Um bom painel depende de dados confiáveis: a interface está pronta, mas o valor real virá da integração com sensores físicos e com a rede neural.",
           role: "auxiliei o colega responsável pelo front-end, acompanhando a construção das telas, testando a navegação e sugerindo ajustes; e fiz os slides da apresentação.",
           blocks: [

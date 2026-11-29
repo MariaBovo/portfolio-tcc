@@ -166,7 +166,7 @@
             <span class="project-icon">${PX.sprite(s.icon)}</span>
             <div>
               <p class="project-sem">${esc(s.semester)}</p>
-              <h4 id="proj-${esc(s.id)}-title" class="project-name">${esc(s.name)}</h4>
+              <h4 id="proj-${esc(s.id)}-title" class="project-name">${esc(s.name)}${s.fullName ? `<span class="project-fullname"><span class="sr-only"> – </span>${esc(s.fullName)}</span>` : ""}</h4>
               ${s.category ? `<p class="project-cat">${esc(s.category)}</p>` : ""}
             </div>
           </div>
