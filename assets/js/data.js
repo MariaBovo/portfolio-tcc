@@ -31,8 +31,8 @@ window.PO_DATA = {
     // Avatar em pixel art (desenhado em assets/js/pixelart.js)
     avatarLabel: "Player 1",
     avatarAlt: "Avatar em pixel art: uma garota de olhos verdes, cabelo castanho-claro longo e moletom ciano",
-    // TODO: ano de entrada na FATEC (deixe "" enquanto não definido)
-    entryYear: "",
+    // ano de entrada na FATEC
+    entryYear: "2025",
     // Links vazios ("") ficam OCULTOS no site até serem preenchidos.
     links: {
       linkedin: "https://www.linkedin.com/in/mariaeduardabovo/",
@@ -61,7 +61,7 @@ window.PO_DATA = {
     learningLabel: "Aprendizado",
     roleLabel: "Meu papel",
     // nota abaixo do título "Projetos" (Fase 2)
-    projectsNote: "Todos os projetos foram feitos em grupo. Dentro de cada grupo, trabalhei em dupla em uma das frentes, a que aparece em “Meu papel”.",
+    projectsNote: "Todos os projetos foram feitos em grupo e são protótipos acadêmicos, ainda sem uso real. Em “Meu papel”, conto só a parte que eu fiz; o restante foi feito pelos colegas.",
     // CTA de contato repetido, de forma discreta, no fim da trajetória e na Fase 4
     contactNudge: "Vamos conversar",
     turningPoint: "a virada",
@@ -102,11 +102,12 @@ window.PO_DATA = {
           category: "Meio ambiente · IoT e IA",
           // resumo = as duas primeiras frases do texto completo
           summary: "O primeiro projeto nasceu olhando para a minha própria cidade. Com um ESP32 e sensores de temperatura, umidade e gases, passamos a medir o ar de Rio Claro e a cruzar essas leituras com dados públicos de poluição.",
-          learning: "Pela primeira vez, vi o caminho completo funcionar: do sensor à previsão.",
-          role: "desenvolvimento do front-end, o painel que exibe os dados, a classificação e as previsões.",
+          learning: "Pela primeira vez, vi o caminho completo funcionar, do sensor à previsão, ainda como protótipo.",
+          role: "ajudei na escolha do tema e na montagem do ESP32 e dos sensores; dei continuidade ao painel em Flet criado por um colega, acrescentando a consulta à API WAQI por cidade, a atualização em tempo real, as recomendações de saúde e a correção do gráfico de previsão; ajudei nos slides e na documentação.",
           blocks: [
             { type: "p", text: "O primeiro projeto nasceu olhando para a minha própria cidade. Com um ESP32 e sensores de temperatura, umidade e gases, passamos a medir o ar de Rio Claro e a cruzar essas leituras com dados públicos de poluição. Uma árvore de decisão classificava a qualidade do ar, e um modelo Holt-Winters projetava as 24 horas seguintes." },
-            { type: "p", text: "Pela primeira vez, vi o caminho completo funcionar: do sensor à previsão." },
+            { type: "p", text: "É um protótipo acadêmico, rodando localmente, com leituras reais do ESP32 e da API WAQI e um gerador de dados simulados para testar sem o hardware. Os sensores não passaram por calibração, e os modelos não tiveram métricas de desempenho registradas. Os próximos passos seriam calibrar os sensores, medir a precisão dos modelos e levar o painel para a web." },
+            { type: "p", text: "Pela primeira vez, vi o caminho completo funcionar, do sensor à previsão, ainda como protótipo." },
           ],
           tags: ["ESP32", "MQTT", "scikit-learn", "statsmodels", "Flet"],
           repo: "https://github.com/nicolassilv04/SentinelaAI",
@@ -117,16 +118,17 @@ window.PO_DATA = {
           name: "SmithAI",
           icon: "gear",
           category: "Indústria · LLMs",
-          summary: "O SmithAI simula sensores de máquinas industriais: um modelo de linguagem pequeno (Qwen 0.6b) vigia os dados em busca de anomalias, e um modelo maior (Qwen 4b) escreve o diagnóstico.",
+          summary: "O SmithAI simula sensores de quatro máquinas industriais. Dois agentes de IA, com um modelo de linguagem rodando localmente, verificam as leituras, registram alertas e escrevem um diagnóstico.",
           learning: "Era como voltar à fábrica, agora do outro lado: na qualidade, eu encontrava o defeito depois; aqui, a ideia era enxergá-lo antes.",
           highlight: true, // destaque visual: a virada da história
-          role: "configuração dos modelos de linguagem (LLMs) e da integração com o LM Studio.",
+          role: "pesquisei as máquinas simuladas e os limites de atenção e críticos dos sensores; testei o agente, conferindo no banco se os alertas e os diagnósticos eram registrados; e ajudei na documentação.",
           blocks: [
             { type: "p", text: "O segundo semestre foi o capítulo mais difícil. Problemas pessoais me abalaram a ponto de eu pensar em trancar o curso. Foi o apoio de pessoas próximas que me fez ficar." },
-            { type: "p", text: "E foi justamente nesse semestre que surgiu o projeto que mais gostei de desenvolver. O SmithAI simula sensores de máquinas industriais: um modelo de linguagem pequeno (Qwen 0.6b) vigia os dados em busca de anomalias, e um modelo maior (Qwen 4b) escreve o diagnóstico. Tudo armazenado em MariaDB e servido por uma API em FastAPI, mesmo rodando apenas no terminal." },
+            { type: "p", text: "E foi justamente nesse semestre que surgiu o projeto de que mais gostei. O SmithAI simula sensores de quatro máquinas industriais: dois moedores, um router CNC e um torno. Dois agentes usam o modelo Qwen3, rodando localmente pelo LM Studio: o de monitoramento consulta o MariaDB e registra um alerta quando um sensor passa do limite crítico, e o orquestrador escreve um diagnóstico com causa provável e ações corretivas. Uma API em FastAPI expõe sensores, alertas e diagnósticos." },
+            { type: "p", text: "É um protótipo local, testado só com dados simulados. Nos testes, o modelo compacto errou com frequência nos diagnósticos, e a versão final ainda tem pendências de integração. Os próximos passos seriam testar com dados de sensores reais e avaliar os diagnósticos com especialistas em manutenção." },
             { type: "p", text: "Era como voltar à fábrica, agora do outro lado: na qualidade, eu encontrava o defeito depois; aqui, a ideia era enxergá-lo antes." },
           ],
-          tags: ["Python", "FastAPI", "MariaDB", "Qwen (LLMs locais)", "LM Studio"],
+          tags: ["Python", "FastAPI", "MariaDB", "Qwen3 (LLM local)", "LM Studio", "agentes de IA"],
           repo: "https://github.com/nicolassilv04/SmithAI",
         },
         {
@@ -137,11 +139,12 @@ window.PO_DATA = {
           category: "Gestão pública · ML",
           summary: "No terceiro semestre, a tecnologia foi parar no canil municipal. O Pata foi feito para um stakeholder real, o Canil Municipal de Rio Claro.",
           // sem frase de aprendizado no texto: a linha "Aprendizado" não aparece
-          role: "desenvolvimento do front-end e conversas com os stakeholders do canil para entender as dores da rotina.",
+          role: "conversei com o canil para entender a rotina e levantar os requisitos; escrevi a maior parte do PRD e do documento de sprint review; e fiz o protótipo inicial, em Python, da tela de cadastro de animais, depois substituído pelas telas em PHP.",
           blocks: [
-            { type: "p", text: "No terceiro semestre, a tecnologia foi parar no canil municipal. O Pata reúne fichas de atendimento, animais em quarentena e adotados, controle de estoque e um painel com o fluxo dos animais. A inteligência artificial entra na gestão do dia a dia: um modelo de regressão Ridge prevê o consumo de ração, vacinas e desinfetante, e avisa quando algum item está perto de acabar." },
+            { type: "p", text: "No terceiro semestre, a tecnologia foi parar no canil municipal. O Pata reúne fichas de atendimento, animais em quarentena e adotados, controle de estoque e um painel com o fluxo dos animais. A inteligência artificial entra na gestão do dia a dia: um modelo de regressão Ridge prevê o consumo de ração, vacinas e água sanitária, e avisa quando algum item está perto de acabar." },
+            { type: "p", text: "Como o canil não tinha registros digitais, o modelo foi treinado com 420 dias de dados sintéticos. Nos 30 dias de teste, errou em média 1,95 kg de ração e 0,59 L de água sanitária por dia; para as vacinas, de uso concentrado em campanhas, o desempenho foi fraco. O sistema é um protótipo e ainda não foi implantado no canil. Os próximos passos seriam implantá-lo, acumular dados reais e reavaliar o modelo com eles." },
           ],
-          tags: ["PHP", "Python", "PostgreSQL", "scikit-learn", "Docker"],
+          tags: ["PHP", "Python", "SQLite", "scikit-learn", "Docker"],
           repo: "https://github.com/MariaBovo/PataConnect",
         },
         {
@@ -149,14 +152,14 @@ window.PO_DATA = {
           semester: "4º semestre",
           icon: "sprout",
           category: "Agro · Dados",
-          // o texto completo já é curto: resumo = texto completo (sem botão "Ler mais")
-          summary: "No quarto semestre, os dados foram para o campo. O Projeto Agro é um painel de agricultura de precisão que acompanha talhões, clima e a umidade do solo em diferentes profundidades, com alertas como o de estresse hídrico.",
-          name: "Projeto Agro", // TODO: nome final do projeto (era "TwinTerra IA" no rascunho antigo)
-          role: "desenvolvimento do front-end do painel.",
+          summary: "No quarto semestre, os dados foram para o campo. O STS é um painel de agricultura de precisão que mostra talhões, clima e a umidade do solo, com alertas como o de estresse hídrico.",
+          name: "STS",
+          role: "auxiliei o colega responsável pelo front-end, acompanhando a construção das telas, testando a navegação e sugerindo ajustes; e fiz os slides da apresentação.",
           blocks: [
-            { type: "p", text: "No quarto semestre, os dados foram para o campo. O Projeto Agro é um painel de agricultura de precisão que acompanha talhões, clima e a umidade do solo em diferentes profundidades, com alertas como o de estresse hídrico." },
+            { type: "p", text: "No quarto semestre, os dados foram para o campo. O STS é um painel de agricultura de precisão que mostra talhões, clima e a umidade do solo, com alertas como o de estresse hídrico. Tem seis telas, relatórios em PDF e 12 testes automatizados." },
+            { type: "p", text: "É um protótipo de interface: usa dados de demonstração, os alertas vêm de limites fixos e a rede neural em C++ ainda não está integrada ao painel. Os próximos passos seriam ler os dados do banco e de sensores físicos e integrar a rede neural aos alertas." },
           ],
-          tags: ["Python", "Flet", "SQLite", "Machine Learning"],
+          tags: ["Python", "Flet", "SQLite", "relatórios em PDF", "C++ (rede neural, protótipo)"],
           repo: "https://github.com/GabeAlv/Projeto-Agro",
         },
       ],
@@ -194,9 +197,9 @@ window.PO_DATA = {
     columns: ["Quando entrei", "Agora que saio"],
     rows: [
       ["Eu conferia peças no chão de fábrica.", "Hoje estou no último semestre de Inteligência Artificial."],
-      ["Do computador, conhecia o Ctrl+C e o Ctrl+V.", "Hoje programo em Python e trabalho com APIs, bancos de dados, IoT e LLMs."],
+      ["Do computador, conhecia o Ctrl+C e o Ctrl+V.", "Hoje participo de projetos com Python, APIs, bancos de dados, IoT e LLMs."],
       ["Eu encontrava o defeito depois.", "Hoje tento enxergá-lo antes."],
-      ["Pensei em trancar o curso.", "Fiquei, fiz quatro projetos, um estágio e tenho o bootcamp da New Rizon pela frente."],
+      ["Pensei em trancar o curso.", "Fiquei, participei de quatro projetos em grupo, consegui um estágio e tenho o bootcamp da New Rizon pela frente."],
       ["Eu via a quarta revolução de fora.", "Hoje faço parte dela."],
     ],
   },

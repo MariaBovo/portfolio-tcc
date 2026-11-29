@@ -30,4 +30,4 @@ Portfólio e site de TCC contado como uma **história cronológica**, da linha d
 - Responsivo, acessível e respeita `prefers-reduced-motion`
 
 ## Deploy
-Por ser estático, publica direto em **Vercel**, **Netlify** ou **GitHub Pages** (basta subir a pasta).
+Publicado no **Cloudflare Pages** (https://mariaeduarda-portfolio.pages.dev), ligado ao branch `main`: cada `git push` gera uma nova publicação. Sem comando de build; a pasta de saída é a raiz do repositório.
