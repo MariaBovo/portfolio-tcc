@@ -138,7 +138,7 @@ window.PO_DATA = {
           icon: "paw",
           category: "Gestão pública · ML",
           summary: "No terceiro semestre, a tecnologia foi parar no canil municipal. O Pata foi feito para um stakeholder real, o Canil Municipal de Rio Claro.",
-          // sem frase de aprendizado no texto: a linha "Aprendizado" não aparece
+          learning: "O projeto me mostrou a importância de ouvir o usuário antes de desenvolver: a funcionalidade de IA nasceu de uma necessidade relatada pela equipe do canil.",
           role: "conversei com o canil para entender a rotina e levantar os requisitos; escrevi a maior parte do PRD e do documento de sprint review; e fiz o protótipo inicial, em Python, da tela de cadastro de animais, depois substituído pelas telas em PHP.",
           blocks: [
             { type: "p", text: "No terceiro semestre, a tecnologia foi parar no canil municipal. O Pata reúne fichas de atendimento, animais em quarentena e adotados, controle de estoque e um painel com o fluxo dos animais. A inteligência artificial entra na gestão do dia a dia: um modelo de regressão Ridge prevê o consumo de ração, vacinas e água sanitária, e avisa quando algum item está perto de acabar." },
@@ -154,6 +154,7 @@ window.PO_DATA = {
           category: "Agro · Dados",
           summary: "No quarto semestre, os dados foram para o campo. O STS é um painel de agricultura de precisão que mostra talhões, clima e a umidade do solo, com alertas como o de estresse hídrico.",
           name: "STS",
+          learning: "Um bom painel depende de dados confiáveis: a interface está pronta, mas o valor real virá da integração com sensores físicos e com a rede neural.",
           role: "auxiliei o colega responsável pelo front-end, acompanhando a construção das telas, testando a navegação e sugerindo ajustes; e fiz os slides da apresentação.",
           blocks: [
             { type: "p", text: "No quarto semestre, os dados foram para o campo. O STS é um painel de agricultura de precisão que mostra talhões, clima e a umidade do solo, com alertas como o de estresse hídrico. Tem seis telas, relatórios em PDF e 12 testes automatizados." },
