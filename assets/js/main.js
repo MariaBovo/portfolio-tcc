@@ -14,6 +14,8 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const rich = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   const safeUrl = (u) => (/^(https?:|mailto:)/i.test(u) ? esc(u) : "#");
+  // caminho local de imagem (ex.: assets/img/...): só letras, números, / . - _
+  const safeImg = (u) => (/^assets\/img\/[\w\/.-]+$/.test(u) ? esc(u) : "");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const chapter = Object.fromEntries(D.chapters.map((c) => [c.id, c]));
@@ -150,6 +152,22 @@
     </p>
     <h2 id="${esc(c.id)}-title" class="phase-title">${esc(c.name)}</h2>`;
 
+  // fotos do projeto: ficam escondidas atrás de um botão e aparecem pixel a pixel
+  const renderPhotos = (s) => {
+    const items = (s.photos || []).filter((e) => safeImg(e.src));
+    if (!items.length) return "";
+    const pid = `proj-${esc(s.id)}-photos`;
+    return `<button type="button" class="read-more photo-toggle" aria-expanded="false" aria-controls="${pid}">
+        <span class="photo-icon" aria-hidden="true">${PX.sprite("camera")}</span><span class="photo-label" data-show="${esc(s.photoButton || U.photoShow)}" data-hide="${esc(s.photoButtonHide || U.photoHide)}">${esc(s.photoButton || U.photoShow)}</span> <span class="read-more-arrow" aria-hidden="true">▼</span>
+      </button>
+      <div id="${pid}" class="project-photos" hidden>${items.map((e) => `
+        <figure class="photo-item">
+          <a class="photo-frame" href="${safeImg(e.src)}" target="_blank" rel="noopener"><img src="${safeImg(e.src)}" alt="${esc(e.alt)}" loading="lazy" decoding="async"><span class="photo-cover" aria-hidden="true"></span><span class="sr-only">(abre a foto em tamanho grande, em nova aba)</span></a>
+          <figcaption>${esc(e.caption)}</figcaption>
+        </figure>`).join("")}
+      </div>`;
+  };
+
   const renderProject = (s) => {
     const badges = [
       s.highlight ? `<span class="badge">★ ${esc(U.turningPoint)}</span>` : "",
@@ -176,6 +194,7 @@
             ${s.learning ? `<p class="project-learning"><span class="learn-icon" aria-hidden="true">${PX.sprite("star")}</span><span><strong>${esc(U.learningLabel)}:</strong> ${rich(s.learning)}</span></p>` : ""}
           </div>
           ${s.role ? `<p class="project-learning project-role"><span class="learn-icon" aria-hidden="true">${PX.sprite("person")}</span><span><strong>${esc(U.roleLabel)}:</strong> ${rich(s.role)}</span></p>` : ""}
+          ${renderPhotos(s)}
           ${hasMore ? `<div id="${fullId}" class="story project-full" hidden>${renderBlocks(s.blocks)}</div>
           <button type="button" class="read-more" aria-expanded="false" aria-controls="${fullId}"><span>${esc(U.readMore)}</span> <span class="read-more-arrow" aria-hidden="true">▼</span></button>` : ""}
           ${renderTags(s.tags)}
@@ -263,8 +282,31 @@
   ].join("");
   fillDividers();
 
+  /* ---------- "Ver foto": mostra a foto e desfaz uma grade de pixels por cima dela ---------- */
+  const COLS = 12, ROWS = 8;
+  $$(".photo-cover").forEach((cover) => {
+    cover.style.setProperty("--cols", COLS);
+    cover.style.setProperty("--rows", ROWS);
+    cover.innerHTML = Array.from({ length: COLS * ROWS }, () => `<i style="--bd:${Math.round(Math.random() * 520)}ms"></i>`).join("");
+  });
+  $$(".photo-toggle").forEach((btn) => {
+    const box = document.getElementById(btn.getAttribute("aria-controls"));
+    btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(open));
+      const label = $(".photo-label", btn);
+      label.textContent = open ? label.dataset.hide : label.dataset.show;
+      box.classList.remove("is-shown");
+      box.hidden = !open;
+      if (open) {
+        if (reduceMotion) box.classList.add("is-shown");
+        else requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add("is-shown")));
+      }
+    });
+  });
+
   /* ---------- "Ler mais": troca o resumo pelo texto completo, com entrada suave ---------- */
-  $$(".read-more").forEach((btn) => {
+  $$(".read-more:not(.photo-toggle)").forEach((btn) => {
     const card = btn.closest(".project");
     const full = $(".project-full", card), short = $(".project-short", card);
     btn.addEventListener("click", () => {

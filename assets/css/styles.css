@@ -375,6 +375,22 @@ strong { font-weight: 600; }
 .read-more:hover { animation: hop 240ms steps(3, end) forwards; }
 .read-more[aria-expanded="true"] .read-more-arrow { display: inline-block; transform: rotate(180deg); }
 .project .chips { margin-top: auto; padding-top: 1.25rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.photo-toggle { margin-top: 1rem; }
+.photo-icon { display: inline-flex; width: 16px; height: 16px; }
+.photo-icon svg { width: 100%; height: 100%; }
+.project-photos { margin-top: .9rem; display: grid; gap: 1rem; }
+.project-photos[hidden] { display: none; }
+.photo-item { margin: 0; }
+.photo-frame { position: relative; display: block; overflow: hidden; border: var(--px, 3px) solid var(--pan-edge, rgba(239, 232, 208, .25)); background: #1b1b1a; }
+.photo-frame img { display: block; width: 100%; max-height: 360px; object-fit: contain; transform: scale(1.04); transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+.project-photos.is-shown .photo-frame img { transform: none; }
+.photo-frame:hover img, .photo-frame:focus-visible img { transform: scale(1.02); }
+.photo-frame:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+.photo-cover { position: absolute; inset: 0; pointer-events: none; display: grid; grid-template-columns: repeat(var(--cols), 1fr); grid-template-rows: repeat(var(--rows), 1fr); }
+.photo-cover i { background: var(--pan, #34342F); transition: opacity 0s linear var(--bd); }
+.project-photos.is-shown .photo-cover i { opacity: 0; }
+.photo-item figcaption { margin-top: .45rem; font-size: .875rem; line-height: 1.45; color: var(--fg-dim); }
 .repo-link {
   position: relative; align-self: flex-start; display: inline-flex; align-items: center; gap: .45rem; margin-top: 1.1rem; padding-bottom: 3px;
   font-family: var(--font-label); font-size: .75rem; color: var(--accent-text); text-transform: uppercase;
@@ -461,5 +477,7 @@ strong { font-weight: 600; }
   .panel::after, .nav-link::before, .repo-link::after { transition: none; }
   .panel:hover, .btn:hover, .read-more:hover, .cta-nudge a:hover { animation: none; }
   .project-full { transition: none; }
+  .photo-cover { display: none; }
+  .photo-frame img { transform: none; transition: none; }
   .btn:active { transform: none; }
 }

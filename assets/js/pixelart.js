@@ -196,6 +196,16 @@
       "aaaaaaaa",
       "........",
     ],
+    camera: [
+      "........",
+      "..aaa...",
+      "aaaaaaaa",
+      "a..aa..a",
+      "a.a..a.a",
+      "a..aa..a",
+      "aaaaaaaa",
+      "........",
+    ],
   };
 
   /* ---------- Avatar 48×48: garota de olhos verdes, cabelo castanho-claro e moletom ciano ----------

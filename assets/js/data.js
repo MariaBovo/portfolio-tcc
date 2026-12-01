@@ -60,6 +60,8 @@ window.PO_DATA = {
     readLess: "Ler menos",
     learningLabel: "Aprendizado",
     roleLabel: "Meu papel",
+    photoShow: "Ver foto",
+    photoHide: "Esconder foto",
     // nota abaixo do título "Projetos" (Fase 2)
     projectsNote: "Todos os projetos foram feitos em grupo e são protótipos acadêmicos, ainda sem uso real. Em “Meu papel”, conto só a parte que eu fiz; o restante foi feito pelos colegas.",
     // CTA de contato repetido, de forma discreta, no fim da trajetória e na Fase 4
@@ -96,6 +98,9 @@ window.PO_DATA = {
       semesters: [
         {
           id: "sentinela",
+          photos: [
+            { src: "assets/img/evidencias/sentinela-esp32.jpg", alt: "Protoboard com a placa ESP32, o sensor de gases MQ-135 e o sensor de temperatura e umidade DHT11 ligados por fios coloridos", caption: "Montagem do protótipo: ESP32 com o sensor de gases MQ-135 e o sensor de temperatura e umidade DHT11." },
+          ],
           semester: "1º semestre",
           name: "Sentinela Verde",
           icon: "leaf",
@@ -114,6 +119,11 @@ window.PO_DATA = {
         },
         {
           id: "smith",
+          photoButton: "Ver código",
+          photoButtonHide: "Esconder código",
+          photos: [
+            { src: "assets/img/evidencias/smithai-regras.jpg", alt: "Trecho de código Python com os limites de atenção e críticos de consumo, temperatura e vibração da máquina CAF-98", caption: "Trecho do código com os limites de atenção e críticos da máquina CAF-98, definidos a partir da pesquisa das máquinas." },
+          ],
           semester: "2º semestre",
           name: "SmithAI",
           icon: "gear",
@@ -133,6 +143,9 @@ window.PO_DATA = {
         },
         {
           id: "pata",
+          photos: [
+            { src: "assets/img/evidencias/pata-canil.jpg", alt: "Três integrantes da equipe em frente à placa de inauguração do Canil Municipal de Rio Claro", caption: "Eu e colegas da equipe no Canil Municipal de Rio Claro, parceiro do projeto." },
+          ],
           semester: "3º semestre",
           name: "Pata",
           icon: "paw",
