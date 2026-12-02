@@ -205,7 +205,7 @@ window.PO_DATA = {
         {
           type: "levels",
           items: [
-            { short: "Faculdade", icon: "cap", when: "Dez/2026", title: "Concluir a faculdade", text: "Terminar o curso de Inteligência Artificial na FATEC Rio Claro e seguir aplicando IA no estágio, no Departamento Pessoal." },
+            { short: "Faculdade", icon: "cap", when: "Dez/2026", title: "Concluir a faculdade", text: "Terminar o curso de Inteligência Artificial na FATEC Rio Claro." },
             { short: "Bootcamp", icon: "chip", when: "Próximo passo", title: "Bootcamp da New Rizon", text: "Fazer a trilha de Engenharia de IA para aprofundar a parte técnica e ganhar autonomia para construir projetos do começo ao fim." },
             { short: "Intercâmbio", icon: "flag", when: "Médio prazo", title: "Intercâmbio", text: "Estudar fora para ganhar fluência em outro idioma e conhecer como a tecnologia é usada em outros lugares." },
             { short: "Pós", icon: "star", when: "Em definição", open: true, title: "Pós-graduação", text: "Ainda estou escolhendo a área. Quero usar o bootcamp e o estágio para descobrir o caminho que mais combina comigo dentro de IA e dados." },
