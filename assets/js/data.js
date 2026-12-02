@@ -61,6 +61,10 @@ window.PO_DATA = {
     learningLabel: "Aprendizado",
     roleLabel: "Meu papel",
     photoShow: "Ver foto",
+    youAreHere: "Você está aqui",
+    levelLocked: "Bloqueada",
+    levelOpen: "Em definição",
+    levelsLabel: "Mapa das próximas fases",
     photoHide: "Esconder foto",
     // nota abaixo do título "Projetos" (Fase 2)
     projectsNote: "Todos os projetos foram feitos em grupo e são protótipos acadêmicos, ainda sem uso real. Em “Meu papel”, conto só a parte que eu fiz; o restante foi feito pelos colegas.",
@@ -195,12 +199,21 @@ window.PO_DATA = {
       id: "rev4",
       phase: "Fase 4",
       name: "O próximo capítulo",
-      period: "Em aberto",
+      period: "Próximas missões",
       blocks: [
-        { type: "p", text: "O próximo capítulo ainda está em branco, e isso é uma boa notícia. Hoje já trabalho com IA, mas quero ir além: busco novos desafios que me tirem da zona de conforto e me façam crescer com IA e dados." },
-        { type: "p", text: "Se essa história combina com a sua equipe, vamos escrever a próxima página juntos." },
+        { type: "p", text: "O próximo capítulo ainda está sendo escrito. Não tenho todas as respostas, mas já sei quais são as próximas fases. Clique em cada uma para ver:" },
+        {
+          type: "levels",
+          items: [
+            { short: "Faculdade", icon: "cap", when: "Dez/2026", title: "Concluir a faculdade", text: "Terminar o curso de Inteligência Artificial na FATEC Rio Claro e seguir aplicando IA no estágio, no Departamento Pessoal." },
+            { short: "Bootcamp", icon: "chip", when: "Próximo passo", title: "Bootcamp da New Rizon", text: "Fazer a trilha de Engenharia de IA para aprofundar a parte técnica e ganhar autonomia para construir projetos do começo ao fim." },
+            { short: "Intercâmbio", icon: "flag", when: "Médio prazo", title: "Intercâmbio", text: "Estudar fora para ganhar fluência em outro idioma e conhecer como a tecnologia é usada em outros lugares." },
+            { short: "Pós", icon: "star", when: "Em definição", open: true, title: "Pós-graduação", text: "Ainda estou escolhendo a área. Quero usar o bootcamp e o estágio para descobrir o caminho que mais combina comigo dentro de IA e dados." },
+          ],
+        },
+        { type: "p", text: "Busco novos desafios que me tirem da zona de conforto. Se essa história combina com a sua equipe, vamos escrever a próxima página juntos." },
       ],
-      tags: ["IA aplicada", "dados", "MLOps", "engenharia de IA"],
+      tags: ["intercâmbio", "pós-graduação", "engenharia de IA", "dados"],
     },
   ],
 

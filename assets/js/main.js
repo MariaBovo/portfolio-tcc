@@ -115,10 +115,36 @@
   $(".hero-media").style.setProperty("--d", "150ms");
 
   /* ---------- Blocos de texto ---------- */
+  let levelCount = 0;
+  const chapterPhaseNum = ((D.chapters.find((c) => c.blocks && c.blocks.some((b) => b.type === "levels")) || {}).phase || "").replace(/\D/g, "") || "4";
   const renderBlocks = (blocks = []) =>
     blocks
       .map((b) => {
         if (b.type === "list") return `<ul class="story-list">${b.items.map((it) => `<li>${rich(it)}</li>`).join("")}</ul>`;
+        if (b.type === "levels") {
+          const uid = `lv-${levelCount++}`;
+          const status = (it, i) => i === 0 ? `<span class="level-status is-here">▶ ${esc(U.youAreHere)}</span>`
+            : it.open ? `<span class="level-status">? ${esc(U.levelOpen)}</span>`
+            : `<span class="level-status"><span class="level-lock" aria-hidden="true">${PX.sprite("lock")}</span>${esc(U.levelLocked)}</span>`;
+          return `<div class="levels" role="group" aria-label="${esc(U.levelsLabel)}">
+            <div class="level-map">${b.items.map((it, i) => `
+              <button type="button" class="level-tile${i === 0 ? " is-current" : ""}${it.open ? " is-open" : ""}" style="--i:${i}" aria-pressed="${i === 0}" aria-controls="${uid}-detail" data-level="${i}">
+                ${i === 0 ? `<span class="level-avatar" aria-hidden="true">${PX.avatar()}</span>` : ""}
+                <span class="level-num">${esc(chapterPhaseNum)}-${i + 1}</span>
+                <span class="level-icon" aria-hidden="true">${PX.sprite(it.icon || "star")}</span>
+                <span class="level-name">${esc(it.short || it.title)}</span>
+                ${status(it, i)}
+              </button>`).join("")}
+            </div>
+            <div id="${uid}-detail" class="level-detail" aria-live="polite">${b.items.map((it, i) => `
+              <div class="level-card" data-level="${i}"${i === 0 ? "" : " hidden"}>
+                <p class="level-when">${esc(it.when)}</p>
+                <p class="level-title">${esc(it.title)}</p>
+                <p class="level-text">${rich(it.text)}</p>
+              </div>`).join("")}
+            </div>
+          </div>`;
+        }
         if (b.type === "learned") return `<p class="learned"><span class="learned-label">${esc(U.learned)}:</span> ${rich(b.text)}</p>`;
         return `<p>${rich(b.text)}</p>`;
       })
@@ -281,6 +307,26 @@
     divider(), renderPhase(chapter.rev4),
   ].join("");
   fillDividers();
+
+  /* ---------- Mapa de fases: surge quando aparece na tela; clicar numa fase mostra os detalhes ---------- */
+  $$(".levels").forEach((lv) => {
+    const tiles = $$(".level-tile", lv), cards = $$(".level-card", lv);
+    tiles.forEach((t) => t.addEventListener("click", () => {
+      const n = t.dataset.level;
+      tiles.forEach((x) => x.setAttribute("aria-pressed", String(x === t)));
+      cards.forEach((c) => {
+        const show = c.dataset.level === n;
+        c.hidden = !show;
+        if (show && !reduceMotion) { c.classList.add("is-entering"); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.remove("is-entering"))); }
+      });
+    }));
+    if (reduceMotion || !("IntersectionObserver" in window)) { lv.classList.add("is-playing"); return; }
+    lv.classList.add("is-armed");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { lv.classList.add("is-playing"); io.disconnect(); } });
+    }, { threshold: 0.3 });
+    io.observe(lv);
+  });
 
   /* ---------- "Ver foto": mostra a foto e desfaz uma grade de pixels por cima dela ---------- */
   const COLS = 12, ROWS = 8;
